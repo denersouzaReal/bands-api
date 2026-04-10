@@ -1,0 +1,35 @@
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html
+    min-response-size: 1024
+  shutdown: graceful
+spring:
+  application:
+    name: band-api
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=5m
+
+upstream:
+  bands:
+    url: https://bands-api.vercel.app/api/bands
+    connect-timeout-ms: 3000
+    read-timeout-ms: 5000
+
+cache:
+  bands:
+    ttl-seconds: 300
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+
